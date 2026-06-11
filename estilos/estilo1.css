@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+}
+
+.grid-contenedor {
+    display: grid;
+    /* Columnas: menú fijo, centro estirable (más ancho), datos fijo */
+    grid-template-columns: 200px 2fr 250px;
+    /* Filas: alto automático para cabecera/pie, y 350px mínimos para el cuerpo */
+    grid-template-rows: auto minmax(350px, auto) auto;
+    
+    /* Tu mapa de áreas exacto */
+    grid-template-areas: 
+        "cabecera cabecera cabecera"
+        "menu     centro   datos"
+        "pie      pie      pie";
+}
+
+/* Bordes negros rectos para simular la tabla del examen */
+.cabecera, .menu, .centro, .datos, .pie {
+    border: 1px solid black;
+    padding: 15px;
+    background-color: coral;
+}
+
+/* Vinculación exacta con las áreas del grid */
+.cabecera {
+    grid-area: cabecera;
+    text-align: center;
+    font-size: 20px;
+    background-color: aquamarine;
+}
+
+.menu {
+    grid-area: menu;
+    text-align: center;
+    background-color: aquamarine;
+}
+
+.centro {
+    grid-area: centro;
+    background-color: aquamarine;
+}
+
+.datos {
+    grid-area: datos;
+    background-color: aquamarine;
+}
+
+.pie {
+    grid-area: pie;
+    text-align: center;
+    background-color: aquamarine;
+}
